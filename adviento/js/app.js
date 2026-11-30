@@ -101,6 +101,7 @@ function mostraCalendari() {
     const sona = so.canviaMusica();
     $('musica').textContent = sona ? '🎵' : '🔇';
     $('musica').setAttribute('aria-pressed', String(sona));
+    if (sona) avisa('🎵 Nadales! Si no les sents, puja el volum.');
   });
   document.addEventListener('cartera', actualitzaInsignia);
 }

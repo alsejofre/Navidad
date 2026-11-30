@@ -3,20 +3,75 @@
 
 let ctx;
 let mestre;
+let sortida;
 let sonant = false;
 let temporitzador;
+let silenci;
 
 function audio() {
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
-    mestre = ctx.createGain();
-    mestre.gain.value = 0.9;
-    mestre.connect(ctx.destination);
+    // Compressor suau: les notes que se solapen no saturen l'altaveu del mòbil.
+    sortida = ctx.createDynamicsCompressor();
+    sortida.threshold.value = -14;
+    sortida.knee.value = 12;
+    sortida.ratio.value = 4;
+    sortida.attack.value = 0.005;
+    sortida.release.value = 0.2;
+    sortida.connect(ctx.destination);
+    mestre = nouMestre();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && ctx.state !== 'running') ctx.resume().catch(() => {});
+    });
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  // «suspended» o, a l'iPhone, «interrupted» (després d'una trucada o de sortir del navegador)
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   return ctx;
+}
+
+function nouMestre() {
+  const g = ctx.createGain();
+  g.gain.value = 0.9;
+  g.connect(sortida);
+  return g;
+}
+
+// A l'iPhone, l'interruptor de silenci apaga tot el Web Audio. Quan ella encén la música
+// (ho ha demanat ella), la volem sentir igualment: la sessió d'àudio passa a «reproducció»
+// (Safari 17 o més nou) o, en versions anteriors, un <audio> mut en bucle fa el mateix.
+// Amb la música apagada, els efectes respecten el mode silenci.
+function modeReproduccio(activa) {
+  if (navigator.audioSession) {
+    try { navigator.audioSession.type = activa ? 'playback' : 'auto'; } catch { /* res */ }
+    return;
+  }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document);
+  if (!ios) return;
+  if (activa) {
+    if (!silenci) {
+      silenci = new Audio(URL.createObjectURL(wavMut()));
+      silenci.loop = true;
+      silenci.setAttribute('playsinline', '');
+    }
+    silenci.play().catch(() => {});
+  } else if (silenci) {
+    silenci.pause();
+  }
+}
+
+function wavMut() {
+  const n = 8000;                                  // 1 s a 8 kHz, 8 bits
+  const b = new ArrayBuffer(44 + n);
+  const v = new DataView(b);
+  const txt = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  txt(0, 'RIFF'); v.setUint32(4, 36 + n, true); txt(8, 'WAVE'); txt(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  txt(36, 'data'); v.setUint32(40, n, true);
+  new Uint8Array(b, 44).fill(128);                // 128 = silenci en 8 bits sense signe
+  return new Blob([b], { type: 'audio/wav' });
 }
 
 function nota(freq, inici, durada, { tipus = 'sine', volum = 0.12, desti } = {}) {
@@ -115,8 +170,8 @@ const NADALES = [
 const midi = (n) => 440 * 2 ** ((n - 69) / 12);
 
 function campanaMusical(freq, inici, durada) {
-  nota(freq, inici, Math.max(0.6, durada * 1.6), { volum: 0.055 });
-  nota(freq * 2, inici, 0.5, { volum: 0.012 });               // brillantor de capsa de música
+  nota(freq, inici, Math.max(0.6, durada * 1.6), { volum: 0.11 });
+  nota(freq * 2, inici, 0.5, { volum: 0.025 });               // brillantor de capsa de música
 }
 
 function programaVolta() {
@@ -129,7 +184,7 @@ function programaVolta() {
     }
     const iniciBaix = t + (n.anacrusi || 0) * n.temps;
     n.baix.forEach((b, i) => nota(midi(b), iniciBaix + i * n.compas * n.temps, n.compas * n.temps * 0.9,
-      { tipus: 'triangle', volum: 0.03 }));
+      { tipus: 'triangle', volum: 0.055 }));
     t = tn + n.temps * 2;                                       // petita pausa entre nadales
   }
   temporitzador = setTimeout(() => sonant && programaVolta(), (t - ctx.currentTime - 0.15) * 1000);
@@ -140,6 +195,7 @@ export function musicaActiva() { return sonant; }
 export function canviaMusica() {
   if (!audio()) return false;
   sonant = !sonant;
+  modeReproduccio(sonant);
   if (sonant) {
     programaVolta();
   } else {
@@ -151,9 +207,7 @@ export function canviaMusica() {
     antic.gain.setValueAtTime(antic.gain.value, t);
     antic.gain.linearRampToValueAtTime(0.0001, t + 0.3);
     setTimeout(() => antic.disconnect(), 400);
-    mestre = ctx.createGain();
-    mestre.gain.value = 0.9;
-    mestre.connect(ctx.destination);
+    mestre = nouMestre();
   }
   return sonant;
 }
