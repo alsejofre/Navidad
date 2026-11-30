@@ -97,13 +97,18 @@ function mostraCalendari() {
     pintaCartera(contingut, actualitzaInsignia);
     $('cartera').showModal();
   });
-  $('musica').addEventListener('click', () => {
-    const sona = so.canviaMusica();
+  const botoMusica = (sona) => {
     $('musica').textContent = sona ? '🎵' : '🔇';
     $('musica').setAttribute('aria-pressed', String(sona));
-    if (sona) avisa('🎵 Nadales! Si no les sents, puja el volum.');
+  };
+  $('musica').addEventListener('click', () => {
+    const sona = so.canviaMusica();
+    botoMusica(sona);
+    if (sona) avisa('🎵 Música de Nadal! Puja el volum si cal.');
   });
+  document.addEventListener('musica', () => botoMusica(so.musicaActiva()));   // si no ha pogut sonar
   document.addEventListener('cartera', actualitzaInsignia);
+  setTimeout(() => so.preparaMusica(), 1200);   // grava la música en segon pla, a punt per al botó
 }
 
 function actualitzaInsignia() {
