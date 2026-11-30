@@ -140,6 +140,8 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 ## Estado (30-11-2026)
 
 - **Pistas del regalo quitadas** (el usuario aún no sabe qué regalarle): en `privado/contingut.json`, `regal.diesPista` y `regal.pistes` están vacíos, así que los días 10, 12 y 13 no muestran pista y el 14 no enseña «Recordes les pistes?». El cierre «La sorpresa final te la dono jo 🎁» se mantiene. Para volver a ponerlas: rellenar `diesPista` (p. ej. `[10, 12, 13]`) y `pistes`, sin tocar código. Las pistas de las adivinanzas (botón «Una pista, sisplau» de los días 11, 13 y 15) no tienen nada que ver y siguen.
+- **Carta del día 14 copiada** del documento de Docs a `regal.missatgeAniversari`, y `regal.tancament` cambiado por la frase final que el usuario puso en ese documento (solo en `privado/`: insinúa la sorpresa, no escribirla nunca en el repo). La frase final ya no va en grande: `.tancament` en cursiva, 1.15rem, casi como el texto de la carta.
+- Corregido: sin pistas, `pistes.length && …` metía un «0» entre la carta y la frase final (`replaceChildren` no filtra valores vacíos; ahora se filtran).
 
 ## Pendiente o abierto
 

@@ -192,14 +192,15 @@ export function obreAniversari(contingut, { repetit }) {
     confeti(document.getElementById('confeti'));
     instruccio.textContent = 'Desitja\'t alguna cosa... ✨';
     const pistes = (regal.pistes || []).filter(Boolean);
-    carta.replaceChildren(
+    // Sense pistes, el recull no surt (filter: replaceChildren pintaria un «0» o un «false»)
+    carta.replaceChildren(...[
       el('p', { class: 'text' }, regal.missatgeAniversari || 'Per molts anys!'),
-      pistes.length && el('div', { class: 'recull-pistes' },
+      pistes.length > 0 && el('div', { class: 'recull-pistes' },
         el('p', { class: 'text' }, 'Recordes les pistes?'),
         el('ol', {}, pistes.map((p) => el('li', {}, p))),
       ),
       el('p', { class: 'tancament' }, regal.tancament || 'La sorpresa final te la dono jo 🎁'),
-    );
+    ].filter(Boolean));
     carta.hidden = false;
     setTimeout(() => carta.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
   }

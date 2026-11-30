@@ -431,8 +431,8 @@ header, main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto;
 }
 .carta-aniversari .text { font-family: var(--serif); font-size: 1.12rem; }
 .tancament {
-  margin: 26px 0 10px;
-  font: 700 clamp(1.3rem, 6vw, 1.8rem) var(--serif);
+  margin: 22px 0 8px;
+  font: italic 600 1.15rem var(--serif);
   color: var(--or);
 }
 .recull-pistes { margin-top: 18px; text-align: left; }
