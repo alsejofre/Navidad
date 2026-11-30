@@ -143,7 +143,7 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 
 ## Pendiente o abierto
 
-- Decidir el **regalo** (y, si se quiere, volver a poner pistas: ver «Estado (30-11-2026)».
+- Decidir el **regalo** (y, si se quiere, volver a poner pistas: ver «Estado (30-11-2026)»).
 - Definir la **pregunta personal** (la respuesta solo la sabe el usuario).
 - Recoger ideas en `privado/ideas.md`.
 - Elegir la música: tiene que ser libre de derechos o generada (nada con copyright).
