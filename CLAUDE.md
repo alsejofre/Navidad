@@ -137,9 +137,13 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
   - El motor tiene `boira_lluny`: más allá de esa distancia (luna, estrellas) no se aplica la niebla. Ella rubia (1,65 m), él una cabeza más alto (1,88 m). Sale como HTML para el PC (fotogramas gzip; el archivo no se sube al repo). El motor de `escenes3d.py` tiene `boira` (niebla por distancia) para que la profundidad se lea.
 - El usuario irá dejando comentarios durante los días: aplicarlos en `privado/contingut.json`, republicar la vista previa y pasarle la copia nueva.
 
+## Estado (30-11-2026)
+
+- **Pistas del regalo quitadas** (el usuario aún no sabe qué regalarle): en `privado/contingut.json`, `regal.diesPista` y `regal.pistes` están vacíos, así que los días 10, 12 y 13 no muestran pista y el 14 no enseña «Recordes les pistes?». El cierre «La sorpresa final te la dono jo 🎁» se mantiene. Para volver a ponerlas: rellenar `diesPista` (p. ej. `[10, 12, 13]`) y `pistes`, sin tocar código. Las pistas de las adivinanzas (botón «Una pista, sisplau» de los días 11, 13 y 15) no tienen nada que ver y siguen.
+
 ## Pendiente o abierto
 
-- Decidir el **regalo** y escribir las 3 pistas.
+- Decidir el **regalo** (y, si se quiere, volver a poner pistas: ver «Estado (30-11-2026)».
 - Definir la **pregunta personal** (la respuesta solo la sabe el usuario).
 - Recoger ideas en `privado/ideas.md`.
 - Elegir la música: tiene que ser libre de derechos o generada (nada con copyright).
