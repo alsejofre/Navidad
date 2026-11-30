@@ -144,6 +144,7 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 - Corregido: sin pistas, `pistes.length && …` metía un «0» entre la carta y la frase final (`replaceChildren` no filtra valores vacíos; ahora se filtran).
 - **Contenido real cifrado y publicado** (`xifrar.mjs --nou-salt`, 310 000 iteraciones) y `config.json` con la pregunta de verdad: «Com es dirà el nostre gos?». La respuesta la sabe el usuario; no escribirla nunca en el repo, en commits ni en `CLAUDE.md`. Probado sin modo prueba: respuesta mala rechazada, la buena con mayúsculas y espacios abre, recuerda la clave, el 1-12 solo abre el día 1 y el 14 enseña la carta.
 - Para volver a cifrar tras un cambio en `privado/contingut.json`: `node herramientas/xifrar.mjs` (sin `--nou-salt`, así ella no tiene que volver a escribir la respuesta).
+- **Música en el iPhone:** el interruptor de silencio apaga todo el Web Audio. Al encender la música, `so.js` pone la sesión de audio en «playback» (`navigator.audioSession`, Safari 17+) o, en iOS antiguos, reproduce en bucle un `<audio>` mudo (WAV generado en JS); al apagarla vuelve a «auto» y los efectos respetan el silencio. Caja de música al doble de volumen con compresor, y `resume()` también desde el estado `interrupted`. Comprobado en Chromium midiendo la salida con un analizador (no se puede oír desde la sesión).
 
 ## Pendiente o abierto
 
