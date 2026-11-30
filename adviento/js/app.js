@@ -77,7 +77,7 @@ function missatgeAvui() {
   const desembre = hui.any === cfg.any && hui.mes === cfg.mes;
   if (diesQueFalten(1, cfg, hui) > 0) {
     const f = diesQueFalten(1, cfg, hui);
-    return `El calendari comença l'1 de desembre. Falten ${f} ${f === 1 ? 'dia' : 'dies'}! ⏳`;
+    return f === 1 ? 'El calendari comença demà, l\'1 de desembre! ⏳' : `El calendari comença l'1 de desembre. Falten ${f} dies! ⏳`;
   }
   if (!desembre || n > cfg.dies) return 'Bon Nadal! 🎄 Pots tornar a obrir totes les caselles.';
   if (n === cfg.diaAniversari) return 'Avui és un dia MOLT especial... 🎂';

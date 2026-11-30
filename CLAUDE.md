@@ -108,7 +108,7 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 ## Estado (24-11-2026)
 
 - Web hecha y probada con Playwright en un móvil emulado: bloqueo, graella, juegos (trivia, endevinalla, memory), cupones y cartera, pistas, pantalla del 14 y música.
-- `adviento/contingut.enc.json` contiene **el contenido de ejemplo cifrado con la clave de prueba «prova»**. Hay que sustituirlo por el real (`node herramientas/xifrar.mjs --nou-salt`) y cambiar la `pregunta` de `config.json` antes del 30-11.
+- (Superado el 30-11: ya está el contenido real.) Antes, `contingut.enc.json` era el ejemplo cifrado con la clave de prueba «prova».
 - Probar en local: `python3 -m http.server -d adviento 8123` y abrir `http://localhost:8123/?prova=1&dia=14` (el parámetro `dia` simula la fecha).
 - El workflow de Pages elimina `contingut.exemple.json` antes de publicar.
 
@@ -142,11 +142,10 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 - **Pistas del regalo quitadas** (el usuario aún no sabe qué regalarle): en `privado/contingut.json`, `regal.diesPista` y `regal.pistes` están vacíos, así que los días 10, 12 y 13 no muestran pista y el 14 no enseña «Recordes les pistes?». El cierre «La sorpresa final te la dono jo 🎁» se mantiene. Para volver a ponerlas: rellenar `diesPista` (p. ej. `[10, 12, 13]`) y `pistes`, sin tocar código. Las pistas de las adivinanzas (botón «Una pista, sisplau» de los días 11, 13 y 15) no tienen nada que ver y siguen.
 - **Carta del día 14 copiada** del documento de Docs a `regal.missatgeAniversari`, y `regal.tancament` cambiado por la frase final que el usuario puso en ese documento (solo en `privado/`: insinúa la sorpresa, no escribirla nunca en el repo). La frase final ya no va en grande: `.tancament` en cursiva, 1.15rem, casi como el texto de la carta.
 - Corregido: sin pistas, `pistes.length && …` metía un «0» entre la carta y la frase final (`replaceChildren` no filtra valores vacíos; ahora se filtran).
+- **Contenido real cifrado y publicado** (`xifrar.mjs --nou-salt`, 310 000 iteraciones) y `config.json` con la pregunta de verdad: «Com es dirà el nostre gos?». La respuesta la sabe el usuario; no escribirla nunca en el repo, en commits ni en `CLAUDE.md`. Probado sin modo prueba: respuesta mala rechazada, la buena con mayúsculas y espacios abre, recuerda la clave, el 1-12 solo abre el día 1 y el 14 enseña la carta.
+- Para volver a cifrar tras un cambio en `privado/contingut.json`: `node herramientas/xifrar.mjs` (sin `--nou-salt`, así ella no tiene que volver a escribir la respuesta).
 
 ## Pendiente o abierto
 
 - Decidir el **regalo** (y, si se quiere, volver a poner pistas: ver «Estado (30-11-2026)»).
-- Definir la **pregunta personal** (la respuesta solo la sabe el usuario).
-- Recoger ideas en `privado/ideas.md`.
-- Elegir la música: tiene que ser libre de derechos o generada (nada con copyright).
-- Crear el repo `alsejofre/navidad` en GitHub (no se pudo desde la sesión de Claude) y activar Pages con «GitHub Actions» como fuente.
+- Fotos: el usuario dijo que mandaría algunas (van en `privado/fotos/` y el campo `foto` del día).
