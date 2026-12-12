@@ -150,6 +150,8 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 
 - **Talonario de vales para imprimir** (regalo físico, aparte del calendario): todo en `privado/talonari/` (no se sube). `vals.json` = textos en catalán (24 vales: los 2 del calendario ya abiertos el 12-12, días 2 y 9, sin ninguna etiqueta del calendario (el usuario no la quiere), 20 más pedidos por él y 2 comodines al final; portada, instrucciones, contraportada); `node privado/talonari/genera.cjs` → `talonari.pdf`: 9 A4 sin tiras en blanco, con 3 tiras de 210 × 99 mm (cortar a 99 mm), cada vale con matriz de 44 mm (número, icono y «Bescanviat el») y línia de puntos a 50 mm del borde izquierdo. Fuentes OFL (Playfair Display, Dancing Script) en `privado/talonari/fonts/`. Los demás vales del calendario (20, 22, 23) se añaden solo cuando ella haya abierto esos días.
 
+- **Memory (día 8):** en su iPhone las cartas giradas salían vacías (emoji oculto con `color: transparent` + giro 3D `rotateY`, que Safari antiguo no repintaba). Ahora el emoji va en `<span class="simbol">` oculto con `visibility`, fuente de emoji explícita y giro 2D (`scaleX`). En el iPhone antiguo, evitar en general giros 3D y trucos de color transparente con emojis.
+
 ## Pendiente o abierto
 
 - Decidir el **regalo** (y, si se quiere, volver a poner pistas: ver «Estado (30-11-2026)»).
