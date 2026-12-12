@@ -148,7 +148,7 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 
 ## Estado (12-12-2026)
 
-- **Talonario de vales para imprimir** (regalo físico, aparte del calendario): todo en `privado/talonari/` (no se sube). `vals.json` = textos en catalán (20 vales: los 2 del calendario ya abiertos el 12-12, días 2 y 9, con la etiqueta «Del calendari · dia N» (campo `origen`), 16 nuevos y 2 comodines; portada, instrucciones, contraportada); `node privado/talonari/genera.cjs` → `talonari.pdf`: 8 A4 (la última tira queda en blanco) con 3 tiras de 210 × 99 mm (cortar a 99 mm), cada vale con matriz de 44 mm (número, icono y «Bescanviat el») y línia de puntos a 50 mm del borde izquierdo. Fuentes OFL (Playfair Display, Dancing Script) en `privado/talonari/fonts/`. Los demás vales del calendario (20, 22, 23) se añaden solo cuando ella haya abierto esos días.
+- **Talonario de vales para imprimir** (regalo físico, aparte del calendario): todo en `privado/talonari/` (no se sube). `vals.json` = textos en catalán (20 vales: los 2 del calendario ya abiertos el 12-12, días 2 y 9, sin ninguna etiqueta del calendario (el usuario no la quiere), 16 nuevos y 2 comodines; portada, instrucciones, contraportada); `node privado/talonari/genera.cjs` → `talonari.pdf`: 8 A4 (la última tira queda en blanco) con 3 tiras de 210 × 99 mm (cortar a 99 mm), cada vale con matriz de 44 mm (número, icono y «Bescanviat el») y línia de puntos a 50 mm del borde izquierdo. Fuentes OFL (Playfair Display, Dancing Script) en `privado/talonari/fonts/`. Los demás vales del calendario (20, 22, 23) se añaden solo cuando ella haya abierto esos días.
 
 ## Pendiente o abierto
 
