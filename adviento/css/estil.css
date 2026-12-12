@@ -357,16 +357,25 @@ header, main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto;
 .memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .carta {
   aspect-ratio: 3 / 4;
+  min-height: 64px;                       /* Safari antic, sense aspect-ratio */
   border: 0;
   border-radius: 10px;
-  font-size: clamp(1.4rem, 7vw, 2rem);
+  padding: 0;
   cursor: pointer;
   background: repeating-linear-gradient(45deg, var(--avet) 0 8px, var(--avet-fosc) 8px 16px);
-  color: transparent;
-  transition: transform .25s;
+  display: grid;
+  place-items: center;
 }
-.carta.girada, .carta.feta { background: #fff; color: inherit; box-shadow: inset 0 0 0 2px #e8dac3; transform: rotateY(180deg) scaleX(-1); }
+/* L'emoji va en un span amagat amb visibility (no amb color transparent ni girs 3D:
+   als iPhone antics no es tornava a pintar i les cartes girades quedaven buides). */
+.carta .simbol {
+  visibility: hidden;
+  font: clamp(1.4rem, 7vw, 2rem)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.carta.girada, .carta.feta { background: #fff; box-shadow: inset 0 0 0 2px #e8dac3; animation: gira-carta .3s ease; }
+.carta.girada .simbol, .carta.feta .simbol { visibility: visible; }
 .carta.feta { box-shadow: inset 0 0 0 2px var(--ok); }
+@keyframes gira-carta { 50% { transform: scaleX(.06); } }
 
 /* ---------- Aniversari (dia 14) ---------- */
 .aniversari {

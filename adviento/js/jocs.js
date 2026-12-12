@@ -165,7 +165,7 @@ function memory(d, onFet, onPerd) {
           }, 800);
         }
       },
-    }, s);
+    }, el('span', { class: 'simbol' }, s));
     b.dataset.s = s;
     return b;
   });
