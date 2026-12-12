@@ -146,6 +146,10 @@ Si un día tiene pista (`diesPista`), se muestra **además** de su contenido nor
 - Para volver a cifrar tras un cambio en `privado/contingut.json`: `node herramientas/xifrar.mjs` (sin `--nou-salt`, así ella no tiene que volver a escribir la respuesta).
 - **Música en el iPhone:** el Web Audio en directo no sonaba en su iPhone (iOS antiguo: silencio, estados `interrupted`, navegadores dentro de apps). Ahora `so.js` «graba» el popurrí una vez con `OfflineAudioContext` (≈51 s, 22 050 Hz, WAV de 2,2 MB normalizado a pico 0,9) al abrir el calendario y el botón lo reproduce con un `<audio>` en bucle: suena con el interruptor de silencio y en cualquier navegador. Si se pulsa antes de que esté grabado, el toque desbloquea el `<audio>` con silencio y la música entra al acabar. Los efectos siguen con Web Audio (respetan el silencio). Comprobado en Chromium leyendo el WAV y el estado del `<audio>`; no se puede oír desde la sesión.
 
+## Estado (12-12-2026)
+
+- **Talonario de vales para imprimir** (regalo físico, aparte del calendario): todo en `privado/talonari/` (no se sube). `vals.json` = textos en catalán (18 vales, 2 comodines, portada, instrucciones, contraportada); `node privado/talonari/genera.cjs` → `talonari.pdf`: 7 A4 con 3 tiras de 210 × 99 mm (cortar a 99 mm), cada vale con matriz de 44 mm (número, icono y «Bescanviat el») y línia de puntos a 50 mm del borde izquierdo. Fuentes OFL (Playfair Display, Dancing Script) en `privado/talonari/fonts/`. Evita repetir los vales del calendario.
+
 ## Pendiente o abierto
 
 - Decidir el **regalo** (y, si se quiere, volver a poner pistas: ver «Estado (30-11-2026)»).
